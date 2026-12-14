@@ -374,6 +374,7 @@
             <li>Improved application observability to simplify extracting telemetry and identifying runtime behaviors across clinical data systems.</li>
             <li>Actively drove the adoption of <strong>Domain-Driven Design (DDD)</strong> across engineering teams, decoupling legacy modules into clear bounded contexts.</li>
             <li>Continuously enhanced core application performance, throughput, and reliability (including Transactional Outbox relays and study creation optimizations).</li>
+            <li>Built a human-supervised <strong>AI agent coordinator</strong> that detects, fixes and reviews missing domain events at scale, backed by a lightweight agent test harness.</li>
             <li>Hosted knowledge-sharing sessions as <strong>Backend Guild Coordinator</strong>; active member of the Engineering Book Club, Support, and On-Call teams.</li>
           </ul>
         </article>
@@ -752,6 +753,28 @@ $logger->info('Outbox message dispatched', [
     // 1. STRUCTURED DATA (Brag Document Case Studies)
     // ---------------------------------------------------------
     const CASE_STUDIES = [
+      {
+        id: 'outbox-coordinator',
+        title: 'Outbox Coordinator: AI Agents Closing Event Gaps',
+        company: 'Castor CDMS',
+        date: 'Oct 2026',
+        filename: '2026-10-castor-cdms-outbox-coordinator.md',
+        githubUrl: 'https://github.com/eugcar/brag-document/blob/main/projects/2026-10-castor-cdms-outbox-coordinator.md',
+        summary: 'A runtime detector and a human-supervised agent coordinator that find and fix CDMS events missing from the transactional outbox.',
+        overview: 'With the outbox relay live, only part of the ~300 CDMS domain events were actually written to the outbox, and one event can be emitted from many entry points. The Q4 2026 OKR asked for 100% of domain events on the event bus, with AI doing the planning, the build and the automated validation.',
+        architecture: [
+          'Built an in-process detector that correlates event emissions, outbox writes and transaction outcomes across HTTP, API, Messenger and console entry points, exported to Datadog metrics and monitors.',
+          'Built an agent coordinator (Claude Code skill) that turns detector findings into Jira tickets, dispatches up to 5 worker agents in parallel on isolated local instances, and reviews every PR with two models (Claude and Codex).',
+          'Kept humans in charge: agents never merge, pushes go through scoped wrapper scripts, and decisions surface on a page with an audit log and a per-environment event coverage view.',
+          'Built the agent test harness: a slim local stack (8 containers in ~1 GiB vs 15 in ~9 GiB), parallel disposable instances, and e2e browser tests on a local stack, paired with an agentic QA validation pipeline.'
+        ],
+        impact: [
+          'Merged 12 agent-authored fix PRs in the first four weeks, each reviewed by two models and approved by a human.',
+          'Made outbox support measurable per event and per environment from real usage: 37 of 154 events supported and 27 more scheduled on QA at the first measurement.',
+          'Cut local CDMS stack memory by ~90%, benefiting every engineer, not just the agents.'
+        ],
+        tags: ['AI Agents', 'Claude Code', 'Transactional Outbox', 'Observability', 'Datadog', 'PHP / Symfony', 'Python']
+      },
       {
         id: 'outbox-relay',
         title: 'Outbox Relay Architecture',
