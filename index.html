@@ -776,6 +776,30 @@ $logger->info('Outbox message dispatched', [
         tags: ['AI Agents', 'Claude Code', 'Transactional Outbox', 'Observability', 'Datadog', 'PHP / Symfony', 'Python']
       },
       {
+        id: 'norma-scuola',
+        title: 'Norma: A Strict RAG Assistant for Italian Teachers',
+        company: 'Personal Project',
+        date: 'Sep 2026',
+        filename: '2026-09-normascuola-strict-rag-assistant.md',
+        githubUrl: 'https://github.com/eugcar/brag-document/blob/main/projects/2026-09-normascuola-strict-rag-assistant.md',
+        summary: 'A normative assistant that answers teachers\' questions on leave, mobility, rankings and pensions only when it can cite the source, and stays silent otherwise.',
+        overview: 'My wife is a teacher, and through her I see the complex questions Italian teachers face on contracts, laws, ordinances and circulars. The usual route is a union office or a Facebook group, and a generic chatbot answers with confidence and invents the reference. I built Norma (normascuola.it) to answer only when the corpus holds a citable source, at zero running cost.',
+        architecture: [
+          'Modelled the corpus as claims (statement, original quote, source, pointer to article or paragraph) and blocked any output sentence without a citation: over 200 claims from more than 50 sources.',
+          'Added a deterministic normative resolver that applies only explicit relations between acts, and refuses when the corpus has no citable rule to settle a conflict.',
+          'Limited the optional LLM to rephrasing retrieved claims: the server re-reads the quotes by claim id and requires a valid citation in every generated sentence.',
+          'Built a golden benchmark of 68 scored cases that gates CI, a triage CLI for questions collected from real teachers, and an opt-in replay of shared exchanges on Postgres with a 30-day expiry.',
+          'Set up a daily job that watches the Ministry and the Gazzetta Ufficiale and opens a draft PR cataloguing new acts, leaving ingestion as a human decision.',
+          'Directed AI coding agents (Claude, Codex, Google Antigravity, Cursor at first) through small pull requests that I reviewed and merged.'
+        ],
+        impact: [
+          'Live at <a href="https://www.normascuola.it" target="_blank" rel="noopener noreferrer" class="underline">normascuola.it</a>: every sentence shown to a teacher carries a quote and a pointer to the act.',
+          'Zero running cost: retrieval runs in the browser, with hosting and database on free tiers.',
+          'Over 50 pull requests merged in under four months, backed by more than 250 automated tests.'
+        ],
+        tags: ['Strict RAG', 'AI Agents', 'TypeScript', 'Next.js', 'PostgreSQL', 'Vercel', 'GitHub Actions']
+      },
+      {
         id: 'outbox-relay',
         title: 'Outbox Relay Architecture',
         company: 'Castor CDMS',
